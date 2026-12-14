@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  const nextImg = (url, w = 640) => (url && (url.startsWith("/assets/images/") || url.startsWith("/images/") || url.startsWith("/menu-placeholders/"))) ? `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=75` : url;
 
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -337,7 +338,7 @@
   }
 
   // ── 1. HEADER / NAV ──
-  const header = document.querySelector("body > header");
+  const header = document.querySelector("header.fixed");
   if (header) {
     const scrolledCls = [
       "h-14",
@@ -1111,7 +1112,7 @@
 
       // Update fallback plate image + subtle spring entrance
       if (plateImg) {
-        plateImg.src = dish.photo;
+        plateImg.src = nextImg(dish.photo, 640);
         plateImg.alt = dish.name;
       }
       if (stageMotionItem && !REDUCED) {
@@ -1524,7 +1525,7 @@
           <div data-arch-clip="1" class="absolute inset-0 overflow-hidden rounded-t-[999px] ${isIn ? "bg-black/30" : "bg-bottle/10"}">
             <div data-arch-img="1" class="absolute inset-y-0 -left-[14%] -right-[14%] will-change-transform">
               <div class="rm-a absolute inset-0" style="animation:rm-kb ${kbDur}s ease-in-out ${kbDel}s infinite alternate">
-                <img src="${stop.src}" alt="${stop.alt}" class="h-full w-full object-cover" loading="lazy"/>
+                <img src="${nextImg(stop.src, 1080)}" alt="${stop.alt}" class="h-full w-full object-cover" loading="lazy"/>
               </div>
             </div>
             ${isIn ? `<span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-[rgb(255_170_80/0.12)]"></span>` : ""}
@@ -1602,7 +1603,7 @@
               <div data-door-glow2="1" aria-hidden="true" class="pointer-events-none absolute -inset-y-[10%] -left-[30%] -right-[30%] will-change-[opacity]" style="background:radial-gradient(ellipse 45% 55% at 50% 40%, rgb(255 196 120 / 0.22), transparent 70%)"></div>
               <div class="absolute inset-0 overflow-hidden" style="background:#0e271e">
                 <div data-door-img="1" class="absolute inset-0 will-change-transform">
-                  <img src="/images/room/doorway.jpg" alt="Mila's glass doors open at dusk: a ramp between flower planters leads into the lantern-lit room." class="h-full w-full object-cover"/>
+                  <img src="${nextImg('/images/room/doorway.jpg', 1080)}" alt="Mila's glass doors open at dusk: a ramp between flower planters leads into the lantern-lit room." class="h-full w-full object-cover"/>
                 </div>
                 <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[45%] bg-gradient-to-b from-[#0e271e]/90 via-[#0e271e]/40 to-transparent"></div>
                 <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-[#0e271e]/85 to-transparent"></div>

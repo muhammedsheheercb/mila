@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  const nextImg = (url, w = 640) => (url && (url.startsWith("/assets/images/") || url.startsWith("/images/") || url.startsWith("/menu-placeholders/"))) ? `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=75` : url;
 
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -28,7 +29,7 @@
   requestAnimationFrame(loop);
 
   // ── Shared Header scroll state (scrollY > 24) ──
-  const header = document.querySelector("body > header");
+  const header = document.querySelector("header.fixed");
   if (header) {
     const scrolledCls = [
       "h-14",
@@ -144,7 +145,7 @@
               <span class="absolute -inset-[4px] rounded-full border border-gold/50 lg:-inset-[6px]"></span>
               <span data-plate-spin="1" class="absolute inset-0 overflow-hidden rounded-full shadow-[0_24px_50px_-18px_rgb(0_0_0/0.95)]">
                 <span class="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_40%,#3a3432,#171514_70%)]">
-                  <img alt="${escHtml(pl.name)}" src="${pl.photo}" class="h-full w-full object-cover"/>
+                  <img alt="${escHtml(pl.name)}" src="${nextImg(pl.photo, 384)}" class="h-full w-full object-cover"/>
                 </span>
               </span>
               <span data-plate-dim="1" class="absolute inset-0 rounded-full bg-ink opacity-0"></span>
@@ -320,7 +321,7 @@
               <span class="absolute inset-[6%] translate-y-[12%] rounded-full bg-black blur-xl"></span>
               <span class="absolute -inset-[5px] rounded-full border border-gold/40"></span>
               <span class="absolute inset-0 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_40%,#3a3432,#171514_70%)]">
-                <img alt="${escHtml(pl.name)}" src="${pl.photo}" class="h-full w-full object-cover"/>
+                <img alt="${escHtml(pl.name)}" src="${nextImg(pl.photo, 384)}" class="h-full w-full object-cover"/>
               </span>
             </div>`
           )
@@ -587,7 +588,7 @@
               : "";
           const photo = getItemPhoto(it, "row");
           const mediaHtml = photo
-            ? `<img alt="" loading="lazy" decoding="async" class="house-menu-module__vALl1q__photo" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="${escHtml(photo)}"/>`
+            ? `<img alt="" loading="lazy" decoding="async" class="house-menu-module__vALl1q__photo" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="${escHtml(nextImg(photo, 256))}"/>`
             : renderTileFallback(sec.tile);
           const badge3d = it.model ? `<span class="house-menu-module__vALl1q__badge3d">3D</span>` : "";
           const soldHtml = it.available === false ? `<span class="house-menu-module__vALl1q__sold">Sold out</span>` : "";
@@ -794,7 +795,7 @@
     sheetEl.innerHTML = `
       <div class="house-menu-module__vALl1q__sheetTop">
         <span class="house-menu-module__vALl1q__sheetMedia"${photo ? ' data-photo=""' : ""}>
-          ${photo ? `<img src="${escHtml(photo)}" alt="${escHtml(dish.name)}" class="house-menu-module__vALl1q__photo" style="position:absolute;inset:0;width:100%;height:100%"/>` : renderTileFallback(tile)}
+          ${photo ? `<img src="${escHtml(nextImg(photo, 640))}" alt="${escHtml(dish.name)}" class="house-menu-module__vALl1q__photo" style="position:absolute;inset:0;width:100%;height:100%"/>` : renderTileFallback(tile)}
         </span>
         <button type="button" class="house-menu-module__vALl1q__close" aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>

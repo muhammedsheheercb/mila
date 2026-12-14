@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  const nextImg = (url, w = 640) => (url && (url.startsWith("/assets/images/") || url.startsWith("/images/") || url.startsWith("/menu-placeholders/"))) ? `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=75` : url;
 
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -182,7 +183,7 @@
     if (archFrame && nextScene !== currentScene) {
       const prevScene = currentScene;
       currentScene = nextScene;
-      const src = `/images/scenes/${nextScene}-tall.jpg`;
+      const src = nextImg(`/images/scenes/${nextScene}-tall.jpg`, 1080);
       const alt = `Mila Café's shopfront, ${nextScene === "dusk" ? "lit up at dusk" : nextScene === "afternoon" ? "on a sunny afternoon" : "in the morning sun"}.`;
 
       if (!prevScene || REDUCED) {
