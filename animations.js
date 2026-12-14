@@ -2256,74 +2256,7 @@
     }
   }
 
-  // ── 9. CUSTOM CURSOR (Desktop fine-pointer only) ──
-  if (!REDUCED && window.matchMedia("(pointer: fine) and (hover: hover)").matches) {
-    document.documentElement.classList.add("has-cursor");
-    const cursorRoot = document.createElement("div");
-    cursorRoot.setAttribute("aria-hidden", "true");
-    cursorRoot.className = "pointer-events-none fixed inset-0 z-[90]";
-    cursorRoot.innerHTML = `
-      <div class="absolute left-0 top-0 rounded-full border border-gold-hi/80 mix-blend-difference transition-[width,height,border-width] duration-300 ease-out-expo" style="width:30px;height:30px;border-width:1px;transform:translate3d(-100px,-100px,0) translate(-50%,-50%)">
-        <span class="absolute inset-0 grid place-items-center text-[0.62rem] font-bold uppercase tracking-[0.22em] text-gold-hi [font-stretch:120%] transition-opacity duration-200" style="opacity:0">Look</span>
-      </div>
-      <div class="absolute left-0 top-0 size-1.5 rounded-full bg-gold-hi transition-transform duration-200" style="transform:translate3d(-100px,-100px,0) translate(-50%,-50%)"></div>
-    `;
-    document.body.appendChild(cursorRoot);
-
-    const ringEl = cursorRoot.children[0];
-    const lookLabel = ringEl.firstElementChild;
-    const dotEl = cursorRoot.children[1];
-
-    const dotX = new Spring(-100, { stiffness: 900, damping: 60, mass: 0.4 });
-    const dotY = new Spring(-100, { stiffness: 900, damping: 60, mass: 0.4 });
-    const ringX = new Spring(-100, { stiffness: 260, damping: 30, mass: 0.6 });
-    const ringY = new Spring(-100, { stiffness: 260, damping: 30, mass: 0.6 });
-
-    let mode = "rest";
-    let pressed = false;
-
-    function syncCursorStyle() {
-      const sz = mode === "view" ? 88 : mode === "link" ? 54 : 30;
-      ringEl.style.width = `${sz}px`;
-      ringEl.style.height = `${sz}px`;
-      ringEl.style.borderWidth = mode === "rest" ? "1px" : "1.5px";
-      lookLabel.style.opacity = mode === "view" ? "1" : "0";
-    }
-
-    window.addEventListener("pointermove", (e) => {
-      dotX.set(e.clientX);
-      dotY.set(e.clientY);
-      ringX.set(e.clientX);
-      ringY.set(e.clientY);
-      const t = e.target;
-      const next = t?.closest?.("a, button, [role=button], summary, label")
-        ? "link"
-        : t?.closest?.("img, video, [data-cursor=view]")
-        ? "view"
-        : "rest";
-      if (next !== mode) {
-        mode = next;
-        syncCursorStyle();
-      }
-    }, { passive: true });
-
-    document.addEventListener("pointerleave", () => {
-      dotX.set(-100); dotY.set(-100); ringX.set(-100); ringY.set(-100);
-    });
-    window.addEventListener("pointerdown", () => { pressed = true; });
-    window.addEventListener("pointerup", () => { pressed = false; });
-
-    rafCallbacks.push((dt) => {
-      const rx = ringX.step(dt);
-      const ry = ringY.step(dt);
-      const dx = dotX.step(dt);
-      const dy = dotY.step(dt);
-      const rScale = pressed ? 0.85 : 1;
-      const dScale = mode === "link" ? 0 : 1;
-      ringEl.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) translate(-50%, -50%) scale(${rScale})`;
-      dotEl.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${dScale})`;
-    });
-  }
+  // ── 9. CUSTOM CURSOR (loaded via /assets/js/cursor.js) ──
 
   // ── 10. SMOOTH ANCHOR LINKS & PAGE IRIS TRANSITION ──
   function scrollToTarget(el) {

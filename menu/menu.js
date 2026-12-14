@@ -897,39 +897,7 @@
     if (marqueeTrack && !REDUCED) marqueeTrack.style.animation = "mila-marquee 38s linear infinite";
   }
 
-  // ── Shared Custom Cursor (Desktop fine-pointer) ──
-  if (!REDUCED && window.matchMedia("(pointer: fine) and (hover: hover)").matches) {
-    document.documentElement.classList.add("has-cursor");
-    const rootCur = document.createElement("div");
-    rootCur.setAttribute("aria-hidden", "true");
-    rootCur.className = "pointer-events-none fixed inset-0 z-[90]";
-    rootCur.innerHTML = `<div class="absolute left-0 top-0 rounded-full border border-gold-hi/80 mix-blend-difference transition-[width,height,border-width] duration-300 ease-out-expo" style="width:30px;height:30px;border-width:1px;transform:translate3d(-100px,-100px,0) translate(-50%,-50%)"><span class="absolute inset-0 grid place-items-center text-[0.62rem] font-bold uppercase tracking-[0.22em] text-gold-hi [font-stretch:120%] transition-opacity duration-200" style="opacity:0">Look</span></div><div class="absolute left-0 top-0 size-1.5 rounded-full bg-gold-hi" style="transform:translate3d(-100px,-100px,0) translate(-50%,-50%)"></div>`;
-    document.body.appendChild(rootCur);
-    const ring = rootCur.children[0];
-    const lbl = ring.firstElementChild;
-    const dot = rootCur.children[1];
-    let tx = -100, ty = -100, rx = -100, ry = -100, mode = "rest", down = false;
-    window.addEventListener("pointermove", (e) => {
-      tx = e.clientX; ty = e.clientY;
-      const t = e.target;
-      const n = t?.closest?.("a, button, [role=button], summary, label") ? "link" : t?.closest?.("img, video, [data-cursor=view]") ? "view" : "rest";
-      if (n !== mode) {
-        mode = n;
-        const sz = mode === "view" ? 88 : mode === "link" ? 54 : 30;
-        ring.style.width = `${sz}px`; ring.style.height = `${sz}px`;
-        ring.style.borderWidth = mode === "rest" ? "1px" : "1.5px";
-        lbl.style.opacity = mode === "view" ? "1" : "0";
-      }
-    }, { passive: true });
-    window.addEventListener("pointerdown", () => { down = true; });
-    window.addEventListener("pointerup", () => { down = false; });
-    rafCallbacks.push((dt) => {
-      const k = Math.min(1, dt * 14);
-      rx += (tx - rx) * k; ry += (ty - ry) * k;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0) translate(-50%,-50%) scale(${down ? 0.85 : 1})`;
-      dot.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) translate(-50%,-50%) scale(${mode === "link" ? 0 : 1})`;
-    });
-  }
+  // ── Shared Custom Cursor (loaded via /assets/js/cursor.js) ──
 
   // ── PageIris transition on cross-page links ──
   const iris = document.querySelector(".fixed.z-\\[80\\]");
