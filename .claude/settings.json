@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Write",
+      "Edit",
+      "Bash(olivv blocks:generate)",
+      "Bash(olivv blocks:check)",
+      "Bash(olivv blocks:lint-tokens *)",
+      "Bash(olivv blocks:check-contrast *)",
+      "Bash(olivv blocks:check-subcategories)",
+      "Bash(olivv blocks:normalize --dry-run)",
+      "Bash(olivv templates:check *)",
+      "Bash(bun run blocks:generate)",
+      "Bash(bun run blocks:check)",
+      "Bash(bun run blocks:lint-tokens *)",
+      "Bash(bun run blocks:check-contrast *)",
+      "Bash(bun run templates:check *)",
+      "Bash(olivv site:capture *)",
+      "Bash(olivv git-status)",
+      "Bash(bun run site:capture *)",
+      "mcp__figma"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

@@ -1,0 +1,483 @@
+.dial-module__z7GKtq__paused,
+.dial-module__z7GKtq__paused * {
+    animation-play-state: paused !important
+}
+
+@media (max-width:767px) {
+    .dial-module__z7GKtq__lg {
+        display: none
+    }
+}
+
+.dial-module__z7GKtq__layer {
+    pointer-events: none;
+    contain: strict;
+    position: absolute;
+    inset: 0;
+    overflow: hidden
+}
+
+.dial-module__z7GKtq__aura {
+    width: 96vmax;
+    height: 96vmax;
+    left: calc(var(--cx) - 48vmax);
+    top: calc(var(--cy) - 48vmax);
+    opacity: .22;
+    will-change: transform;
+    position: absolute;
+    -webkit-mask-image: radial-gradient(closest-side, #000 30%, #0000 100%);
+    mask-image: radial-gradient(closest-side, #000 30%, #0000 100%)
+}
+
+.dial-module__z7GKtq__auraImg {
+    filter: blur(22px);
+    border-radius: 50%;
+    position: absolute;
+    inset: 8%;
+    overflow: hidden
+}
+
+.dial-module__z7GKtq__rays {
+    width: 0;
+    height: 0;
+    position: absolute;
+    top: -8vmax;
+    left: -6vmax
+}
+
+.dial-module__z7GKtq__ray {
+    left: 0;
+    top: calc(var(--w) / -2);
+    width: 170vmax;
+    height: var(--w);
+    transform-origin: 0;
+    rotate: var(--a);
+    background: radial-gradient(100% 50% at 0% 50%, rgb(255 246 224/var(--o)), rgb(255 238 206/calc(var(--o) * .35)) 45%, transparent 72%);
+    animation: dial-module__z7GKtq__ray-sweep var(--d) ease-in-out var(--dl) infinite alternate;
+    will-change: transform, opacity;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__ray-sweep {
+    0% {
+        opacity: .45;
+        transform: rotate(-2.6deg)scaleY(.85)
+    }
+    50% {
+        opacity: 1
+    }
+    to {
+        opacity: .7;
+        transform: rotate(3.2deg)scaleY(1.15)
+    }
+}
+
+.dial-module__z7GKtq__mote {
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    animation: dial-module__z7GKtq__mote var(--d) ease-in-out var(--dl) infinite;
+    opacity: 0;
+    background: radial-gradient(closest-side, #fffaeccc, #ffecc44d 45%, #0000);
+    border-radius: 50%;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__mote {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0)scale(.6)
+    }
+    20% {
+        opacity: .75
+    }
+    55% {
+        opacity: .3
+    }
+    75% {
+        opacity: .7
+    }
+    to {
+        transform: translate3d(var(--dx), -22vh, 0) scale(1);
+        opacity: 0
+    }
+}
+
+.dial-module__z7GKtq__dapple {
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: calc(var(--s) * .72);
+    animation: dial-module__z7GKtq__dapple var(--d) ease-in-out var(--dl) infinite alternate;
+    will-change: transform;
+    background: radial-gradient(closest-side, #fffbe833, #fffbe812 60%, #0000);
+    border-radius: 50%;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__dapple {
+    0% {
+        opacity: .55;
+        transform: translate(0, 0)scale(1)
+    }
+    to {
+        transform: translate3d(var(--dx), var(--dy), 0) scale(1.18);
+        opacity: 1
+    }
+}
+
+.dial-module__z7GKtq__leaf {
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    rotate: var(--r);
+    color: #061a124d;
+    transform-origin: 20% 90%;
+    animation: dial-module__z7GKtq__sway var(--d) ease-in-out var(--dl) infinite alternate;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__sway {
+    0% {
+        transform: rotate(-7deg)translate(-.6vw)
+    }
+    to {
+        transform: rotate(8deg)translate(.8vw, .6vh)
+    }
+}
+
+.dial-module__z7GKtq__fall {
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    color: #061a1242;
+    animation: dial-module__z7GKtq__leaf-fall var(--d) linear var(--dl) infinite;
+    position: absolute;
+    top: -12vh
+}
+
+@keyframes dial-module__z7GKtq__leaf-fall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0)rotate(0)
+    }
+    8% {
+        opacity: 1
+    }
+    30% {
+        transform: translate(9vw, 36vh)rotate(80deg)
+    }
+    60% {
+        transform: translate(2vw, 74vh)rotate(170deg)
+    }
+    92% {
+        opacity: 1
+    }
+    to {
+        opacity: 0;
+        transform: translate(12vw, 124vh)rotate(250deg)
+    }
+}
+
+.dial-module__z7GKtq__blinds {
+    will-change: transform;
+    background: repeating-linear-gradient(90deg, #0000 0 5.5vmax, #ffd6961a 6.4vmax 8.6vmax, #0000 9.6vmax 14vmax);
+    width: 160%;
+    height: 160%;
+    animation: 16s ease-in-out infinite alternate dial-module__z7GKtq__blinds;
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    rotate: -28deg;
+    -webkit-mask-image: radial-gradient(60% 55% at 70% 35%, #000, #0000 75%);
+    mask-image: radial-gradient(60% 55% at 70% 35%, #000, #0000 75%)
+}
+
+@keyframes dial-module__z7GKtq__blinds {
+    0% {
+        opacity: .7;
+        transform: translate(-2vmax)
+    }
+    to {
+        opacity: 1;
+        transform: translate(3vmax)
+    }
+}
+
+.dial-module__z7GKtq__cloud {
+    left: calc(var(--cx) + var(--x));
+    top: calc(var(--cy) - 6vmax);
+    width: var(--s);
+    height: calc(var(--s) * 1.3);
+    margin-left: calc(var(--s) / -2);
+    animation: dial-module__z7GKtq__cloud var(--d) ease-out var(--dl) infinite;
+    opacity: 0;
+    background: radial-gradient(closest-side, #fff4e433, #fff4e40f 60%, #0000);
+    border-radius: 50%;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__cloud {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0)scale(.6)
+    }
+    25% {
+        opacity: 1
+    }
+    to {
+        transform: translate3d(var(--dx), -58vh, 0) scale(1.9);
+        opacity: 0
+    }
+}
+
+.dial-module__z7GKtq__glint {
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    animation: dial-module__z7GKtq__glint var(--d) ease-in-out var(--dl) infinite;
+    opacity: 0;
+    background: radial-gradient(closest-side, #ffecc8e6, #0000 70%), linear-gradient(90deg, #0000 46%, #ffecc8cc 50%, #0000 54%), linear-gradient(#0000 46%, #ffecc8cc 50%, #0000 54%);
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__glint {
+    0%,
+    70%,
+    to {
+        opacity: 0;
+        transform: scale(.2)rotate(0)
+    }
+    82% {
+        opacity: .9;
+        transform: scale(1)rotate(45deg)
+    }
+}
+
+.dial-module__z7GKtq__steam {
+    pointer-events: none;
+    width: 46%;
+    height: 72%;
+    margin-left: -23%;
+    position: absolute;
+    bottom: 62%;
+    left: 50%
+}
+
+.dial-module__z7GKtq__wisp {
+    bottom: 0;
+    left: var(--x);
+    color: #fffaf09e;
+    filter: blur(2.5px);
+    transform-origin: 50% 100%;
+    width: 34%;
+    height: 100%;
+    animation: dial-module__z7GKtq__wisp var(--d) ease-in-out var(--dl) infinite;
+    opacity: 0;
+    position: absolute
+}
+
+@keyframes dial-module__z7GKtq__wisp {
+    0% {
+        opacity: 0;
+        transform: translateY(18%)scaleY(.55)skew(0)
+    }
+    30% {
+        opacity: .85
+    }
+    65% {
+        opacity: .45;
+        transform: translate(8%, -6%)scaleY(1)skew(-8deg)
+    }
+    to {
+        opacity: 0;
+        transform: translate(-6%, -26%)scaleY(1.2)skew(6deg)
+    }
+}
+
+.dial-module__z7GKtq__glow {
+    will-change: transform, opacity;
+    background: radial-gradient(closest-side, #ffc46e75, #ecc87729 55%, #0000);
+    border-radius: 50%;
+    width: 130vmax;
+    height: 90vmax;
+    margin-left: -65vmax;
+    animation: 6.5s ease-in-out infinite alternate dial-module__z7GKtq__glow;
+    position: absolute;
+    bottom: -50vmax;
+    left: 50%
+}
+
+@keyframes dial-module__z7GKtq__glow {
+    0% {
+        opacity: .6;
+        transform: scale(.94)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.06)
+    }
+}
+
+.dial-module__z7GKtq__dust {
+    left: var(--x);
+    width: var(--s);
+    height: var(--s);
+    animation: dial-module__z7GKtq__dust-fall var(--d) linear var(--dl) infinite;
+    position: absolute;
+    top: -6vh
+}
+
+@keyframes dial-module__z7GKtq__dust-fall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0)
+    }
+    10% {
+        opacity: 1
+    }
+    35% {
+        transform: translate3d(var(--dx), 38vh, 0)
+    }
+    70% {
+        transform: translate3d(calc(var(--dx) * -.6), 78vh, 0)
+    }
+    90% {
+        opacity: 1
+    }
+    to {
+        transform: translate3d(calc(var(--dx) * .4), 112vh, 0);
+        opacity: 0
+    }
+}
+
+.dial-module__z7GKtq__spark {
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    width: 100%;
+    height: 100%;
+    animation: dial-module__z7GKtq__twinkle var(--t) ease-in-out infinite alternate;
+    background: radial-gradient(closest-side, #fff7dc, #f3d994e6 30%, #ecc87700 72%);
+    display: block
+}
+
+.dial-module__z7GKtq__dot {
+    clip-path: none;
+    border-radius: 50%
+}
+
+@keyframes dial-module__z7GKtq__twinkle {
+    0% {
+        opacity: .5;
+        transform: scale(.45)rotate(0)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.1)rotate(90deg)
+    }
+}
+
+.dial-module__z7GKtq__idle {
+    animation: 7s ease-in-out infinite alternate dial-module__z7GKtq__idle;
+    position: absolute;
+    inset: 0
+}
+
+@keyframes dial-module__z7GKtq__idle {
+    0% {
+        transform: translateY(-.8%)rotate(-1.4deg)
+    }
+    to {
+        transform: translateY(.9%)rotate(1.4deg)
+    }
+}
+
+.dial-module__z7GKtq__bob {
+    animation: dial-module__z7GKtq__bob var(--d) ease-in-out var(--dl) infinite alternate;
+    position: absolute;
+    inset: 0
+}
+
+@keyframes dial-module__z7GKtq__bob {
+    0% {
+        transform: translateY(-3%)rotate(-2deg)
+    }
+    to {
+        transform: translateY(3%)rotate(2deg)
+    }
+}
+
+.dial-module__z7GKtq__sheen {
+    border-radius: inherit;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden
+}
+
+.dial-module__z7GKtq__sheen:before {
+    content: "";
+    opacity: 0;
+    background: linear-gradient(100deg, #0000 20%, #ffffff8c 48%, #fffaebcc 52%, #0000 80%);
+    width: 42%;
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: 0;
+    transform: translate(-130%)skew(-16deg)
+}
+
+.dial-module__z7GKtq__sheenOn:before {
+    animation: dial-module__z7GKtq__sheen 1.35s cubic-bezier(.45, 0, .2, 1) var(--dl, .35s) 1 both
+}
+
+@keyframes dial-module__z7GKtq__sheen {
+    0% {
+        opacity: 0;
+        transform: translate(-130%)skew(-16deg)
+    }
+    12% {
+        opacity: 1
+    }
+    88% {
+        opacity: 1
+    }
+    to {
+        opacity: 0;
+        transform: translate(330%)skew(-16deg)
+    }
+}
+
+.dial-module__z7GKtq__rim {
+    pointer-events: none;
+    background: conic-gradient(from 0deg, transparent 0 62%, #fffffff2 70%, transparent 78% 100%);
+    opacity: 0;
+    border-radius: 50%;
+    position: absolute;
+    inset: -1px;
+    -webkit-mask-image: radial-gradient(closest-side, #0000 90%, #000 93% 99%, #0000 100%);
+    mask-image: radial-gradient(closest-side, #0000 90%, #000 93% 99%, #0000 100%)
+}
+
+.dial-module__z7GKtq__rimOn {
+    animation: 1.6s cubic-bezier(.3, 0, .2, 1) .45s both dial-module__z7GKtq__rim
+}
+
+@keyframes dial-module__z7GKtq__rim {
+    0% {
+        opacity: 0;
+        transform: rotate(-40deg)
+    }
+    15% {
+        opacity: 1
+    }
+    80% {
+        opacity: 1
+    }
+    to {
+        opacity: 0;
+        transform: rotate(250deg)
+    }
+}
